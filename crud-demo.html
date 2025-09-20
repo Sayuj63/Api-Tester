@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusGigs API - Complete CRUD Operations Demo</title>
+    <style>
+        body {
+            font-family: 'Courier New', monospace;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        .section {
+            background: white;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .operation {
+            background: #f8f9fa;
+            border-left: 4px solid #28a745;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 4px;
+        }
+        .operation.create { border-left-color: #28a745; }
+        .operation.read { border-left-color: #007bff; }
+        .operation.update { border-left-color: #ffc107; }
+        .operation.delete { border-left-color: #dc3545; }
+        
+        .curl-command {
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 1rem;
+            border-radius: 4px;
+            overflow-x: auto;
+            font-size: 0.85rem;
+            margin: 0.5rem 0;
+            white-space: pre-wrap;
+            line-height: 1.4;
+        }
+        .response {
+            background: #1a202c;
+            color: #68d391;
+            padding: 1rem;
+            border-radius: 4px;
+            overflow-x: auto;
+            font-size: 0.75rem;
+            margin: 0.5rem 0;
+            max-height: 300px;
+            overflow-y: auto;
+            line-height: 1.3;
+        }
+        .method {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 0.8rem;
+            margin-right: 0.5rem;
+        }
+        .get { background: #007bff; color: white; }
+        .post { background: #28a745; color: white; }
+        .put { background: #ffc107; color: black; }
+        .delete { background: #dc3545; color: white; }
+        
+        .test-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 0.5rem 0.5rem 0.5rem 0;
+            font-size: 0.9rem;
+            transition: background 0.2s;
+        }
+        .test-btn:hover {
+            background: #5a67d8;
+        }
+        .status {
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            display: inline-block;
+        }
+        .success { background: #d4edda; color: #155724; }
+        .error { background: #f8d7da; color: #721c24; }
+        .info { background: #d1ecf1; color: #0c5460; }
+        .warning { background: #fff3cd; color: #856404; }
+        
+        h1, h2, h3 { color: #2d3748; }
+        .api-url { color: #667eea; font-weight: bold; }
+        
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+        
+        .stats-row {
+            display: flex;
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+        
+        .stat-box {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 6px;
+            flex: 1;
+            text-align: center;
+            border: 1px solid #e9ecef;
+        }
+        
+        .progress-log {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 4px;
+            padding: 1rem;
+            margin: 1rem 0;
+            max-height: 400px;
+            overflow-y: auto;
+            font-size: 0.85rem;
+        }
+        
+        .endpoint-missing {
+            background: #fff3cd;
+            border-left-color: #ffc107;
+        }
+
+        #dynamic-responses {
+            margin: 1rem 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🎯 CampusGigs API - Complete CRUD Operations Demo</h1>
+        <p>Comprehensive demonstration of all CRUD operations with live API testing</p>
+        <p class="api-url">API Base URL: http://localhost:3000/api</p>
+        <div class="stats-row">
+            <div class="stat-box">
+                <div id="totalEndpoints">20+</div>
+                <div>Endpoints</div>
+            </div>
+            <div class="stat-box">
+                <div id="testsRun">0</div>
+                <div>Tests Run</div>
+            </div>
+            <div class="stat-box">
+                <div id="successRate">0%</div>
+                <div>Success Rate</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>🔧 Setup Instructions</h2>
+        <ol>
+            <li>Start your backend server: <code>node server.js</code> or <code>npm run dev</code></li>
+            <li>Ensure MongoDB is populated: <code>node initialize-complete-platform.js</code></li>
+            <li>Copy and paste the curl commands below into your terminal</li>
+            <li>Or click the "Test API" buttons to run them automatically</li>
+        </ol>
+        <div class="status info">
+            Server Status: <span id="serverStatus">Checking...</span>
+        </div>
+        <button class="test-btn" onclick="checkAllEndpoints()" style="background: #17a2b8;">
+            🔍 Test All Endpoints
+        </button>
+    </div>
+
+    <!-- HEALTH CHECK -->
+    <div class="section">
+        <h2>❤️ Health Check & System Status</h2>
+        <div class="operation read">
+            <h3><span class="method get">GET</span> Health Check</h3>
+            <div class="curl-command">curl -X GET http://localhost:3000/api/health</div>
+            <button class="test-btn" onclick="testAPI('GET', '/health', null, 'health')">Test API</button>
+            <div id="response-health" class="response" style="display: none;"></div>
+        </div>
+        
+        <div class="operation read">
+            <h3><span class="method get">GET</span> Server Root API</h3>
+            <div class="curl-command">curl -X GET http://localhost:3000/api</div>
+            <button class="test-btn" onclick="testAPI('GET', '', null, 'root-api')">Test API</button>
+            <div id="response-root-api" class="response" style="display: none;"></div>
+        </div>
+    </div>
+
+    <!-- USERS CRUD -->
+    <div class="section">
+        <h2>👥 USERS - Complete CRUD Operations</h2>
+        
+        <!-- CREATE USER -->
+        <div class="operation create">
+            <h3><span class="method post">POST</span> Create User Profile</h3>
+            <div class="curl-command">curl -X POST http://localhost:3000/api/users \
+-H "Content-Type: application/json" \
+-d '{
+  "firebaseUid": "test-student-123",
+  "email": "test.student@university.edu",
+  "displayName": "Test Student",
+  "userType": "student",
+  "profile": {
+    "student": {
+      "university": "Test University",
+      "major": "Computer Science",
+      "graduationYear": 2025,
+      "skills": ["JavaScript", "React", "Node.js"],
+      "preferredHours": "5-10 hours",
+      "workModel": "hybrid",
+      "hourlyRate": 15
+    }
+  }
+}'</div>
+            <button class="test-btn" onclick="createUser()">Test API</button>
+            <div id="response-create-user" class="response" style="display: none;"></div>
+        </div>
+
+        <!-- READ USER -->
+        <div class="operation read">
+            <h3><span class="method get">GET</span> Get User Profile</h3>
+            <div class="curl-command">curl -X GET http://localhost:3000/api/users/test-student-123</div>
+            <button class="test-btn" onclick="testAPI('GET', '/users/test-student-123', null, 'get-user')">Test API</button>
+            <div id="response-get-user" class="response" style="display: none;"></div>
+        </div>
+
+        <!-- GET ALL USERS -->
+        <div class="operation read">
+            <h3><span class="method get">GET</span> Get All Users (Paginated)</h3>
+            <div class="curl-command">curl -X GET "http://localhost:3000/api/users?page=1&limit=5&userType=student"</div>
+            <button class="test-btn" onclick="testAPI('GET', '/users?page=1&limit=5&userType=student', null, 'get-all-users')">Test API</button>
+            <div id="response-get-all-users" class="response" style="display: none;"></div>
+        </div>
+
+        <!-- UPDATE USER -->
+        <div class="operation update">
+            <h3><span class="method put">PUT</span> Update User Profile</h3>
+            <div class="curl-command">curl -X PUT http://localhost:3000/api/users/test-student-123 \
+-H "Content-Type: application/json" \
+-d '{
+  "displayName": "Updated Test Student",
+  "profile": {
+    "student": {
+      "university": "Updated University",
+      "major": "Software Engineering",
+      "skills": ["JavaScript", "React", "Node.js", "Python"],
+      "hourlyRate": 18
+    }
+  }
+}'</div>
+            <button class="test-btn" onclick="updateUser()">Test API</button>
+            <div id="response-update-user" class="response" style="display: none;"></div>
+        </div>
+
+        <!-- DELETE USER -->
+        <div class="operation delete">
+            <h3><span class="method delete">DELETE</span> Deactivate User</h3>
+            <div class="curl-command">curl -X DELETE http://localhost:3000/api/users/test-student-123</div>
+            <button class="test-btn" onclick="testAPI('DELETE', '/users/test-student-123', null, 'delete-user')">Test API</button>
+            <div id="response-delete-user" class="response" style="display: none;"></div>
+        </div>
+    </div>
+
+    <!-- JOBS CRUD -->
+    <div class="section">
+        <h2>💼 JOBS - Complete CRUD Operations</h2>
+        
+        <!-- CREATE JOB -->
+        <div class="operation create">
+            <h3><span class="method post">POST</span> Create Job Posting</h3>
+            <div class="curl-command">curl -X POST http://localhost:3000/api/jobs \
+-H "Content-Type: application/json" \
+-d '{
+  "title": "CRUD Demo - Frontend Developer",
+  "description": "This is a test job posting created via CRUD demo for demonstration purposes.",
+  "category": "Software/Web Development",
+  "companyName": "Demo Company Inc.",
+  "companyType": "startup",
+  "workModel": "hybrid",
+  "duration": {
+    "estimatedHours": "5-10 hours/week"
+  },
+  "compensation": {
+    "type": "hourly",
+    "amount": 20,
+    "currency": "USD"
+  },
+  "requirements": {
+    "skills": ["React", "JavaScript", "HTML/CSS"],
+    "experience": "beginner"
+  },
+  "benefits": ["Flexible schedule", "Learning opportunities"],
+  "employerId": "demo-employer-123",
+  "status": "open"
+}'</div>
+            <button class="test-btn" onclick="createJob()">Test API</button>
+            <div id="response-create-job" class="response" style="display: none;"></div>
+        </div>
+
+        <!-- READ JOBS -->
+        <div class="operation read">
+            <h3><span class="method get">GET</span> Get All Jobs (Paginated)</h3>
+            <div class="curl-command">curl -X GET "http://localhost:3000/api/jobs?page=1&limit=5"</div>
+            <button class="test-btn" onclick="testAPI('GET', '/jobs?page=1&limit=5', null, 'get-jobs')">Test API</button>
+            <div id="response-get-jobs" class="response" style="display: none;"></div>
+        </div>
+
+        <!-- SEARCH JOBS -->
+        <div class="operation read">
+            <h3><span class="method get">GET</span> Search Jobs with Filters</h3>
+            <div class="curl-command">curl -X GET "http://localhost:3000/api/jobs?category=Software/Web%20Development&workModel=hybrid&search=React"</div>
+            <button class="test-btn" onclick="testAPI('GET', '/jobs?category=Software/Web%20Development&workModel=hybrid&search=React', null, 'search-jobs')">Test API</button>
+            <div id="response-search-jobs" class="response" style="display: none;"></div>
+        </div>
+
+        <!-- READ SINGLE JOB -->
+        <div class="operation read">
+            <h3><span class="method get">GET</span> Get Single Job by ID</h3>
+            <div class="curl-command">curl -X GET http://localhost:3000/api/jobs/JOB_ID_HERE</div>
+            <button class="test-btn" onclick="getJobById()">Test API (Use Created Job)</button>
+            <div id="response-get-job-by-id" class="response" style="display: none;"></div>
+        </div>
+
+        <!-- UPDATE JOB -->
+        <div class="operation update">
+            <h3><span class="method put">PUT</span> Update Job Posting</h3>
+            <div class="curl-command">curl -X PUT http://localhost:3000/api/jobs/JOB_ID_HERE \
+-H "Content-Type: application/json" \
+-d '{
+  "title": "UPDATED - Senior Frontend Developer",
+  "description": "Updated job description with more requirements and better compensation.",
+  "compensation": {
+    "type": "hourly",
+    "amount": 25,
+    "currency": "USD"
+  },
+  "status": "open"
+}'</div>
+            <button class="test-btn" onclick="updateJob()">Test API (Use Created Job)</button>
+            <div id="response-update-job" class="response" style="display: none;"></div>
+        </div>
+
+        <!-- DELETE JOB -->
+        <div class="operation delete">
+            <h3><span class="method delete">DELETE</span> Delete Job Posting</h3>
+            <div class="curl-command">curl -X DELETE http://localhost:3000/api/jobs/JOB_ID_HERE</div>
+            <button class="test-btn" onclick="deleteJob()">Test API (Use Created Job)</button>
+            <div id="response-delete-job" class="response" style="display: none;"></div>
+        </div>
+    </div>
+
+    <!-- APPLICATIONS CRUD -->
+    <div class="section">
+        <h2>📝 APPLICATIONS - Complete CRUD Operations</h2>
+        
+        <!-- CREATE APPLICATION -->
+        <div class="operation create">
+            <h3><span class="method post">POST</span> Submit Job Application</h3>
+            <div class="curl-command">curl -X POST http://localhost:3000/api/applications \
+-H "Content-Type: application/json" \
+-d '{
+  "jobId": "JOB_ID_HERE",
+  "studentId": "test-student-123",
+  "coverLetter": "This is a demo application submitted through CRUD testing. I am very interested in this position and believe my skills align perfectly with the requirements.",
+  "proposedRate": 18,
+  "availability": "Available 8-10 hours per week, flexible with timing"
+}'</div>
+            <button class="test-btn" onclick="createApplication()">Test API (Use Created Job)</button>
+            <div id="response-create-application" class="response" style="display: none;"></div>
+        </div>
+
+        <!-- READ USER APPLICATIONS -->
+        <div class="operation read">
+            <h3><span class="method get">GET</span> Get User Applications</h3>
+            <div class="curl-command">curl -X GET http://localhost:3000/api/users/test-student-123/applications</div>
+            <button class="test-btn" onclick="testAPI('GET', '/users/test-student-123/applications', null, 'get-applications')">Test API</button>
+            <div id="response-get-applications" class="response" style="display: none;"></div>
+        </div>
+
+        <!-- UPDATE APPLICATION -->
+        <div class="operation update">
+            <h3><span class="method put">PUT</span> Update Application Status</h3>
+            <div class="curl-command">curl -X PUT http://localhost:3000/api/applications/APPLICATION_ID_HERE \
+-H "Content-Type: application/json" \
+-d '{
+  "status": "under-review",
+  "feedback": "Great application! We are reviewing your profile and will get back to you soon."
+}'</div>
+            <button class="test-btn" onclick="updateApplication()">Test API (Use Created Application)</button>
+            <div id="response-update-application" class="response" style="display: none;"></div>
+        </div>
+
+        <!-- DELETE APPLICATION -->
+        <div class="operation delete">
+            <h3><span class="method delete">DELETE</span> Withdraw Application</h3>
+            <div class="curl-command">curl -X DELETE http://localhost:3000/api/applications/APPLICATION_ID_HERE</div>
+            <button class="test-btn" onclick="deleteApplication()">Test API (Use Created Application)</button>
+            <div id="response-delete-application" class="response" style="display: none;"></div>
+        </div>
+    </div>
+
+    <!-- CATEGORIES CRUD -->
+    <div class="section">
+        <h2>📂 CATEGORIES - CRUD Operations</h2>
+        
+        <!-- READ CATEGORIES -->
+        <div class="operation read">
+            <h3><span class="method get">GET</span> Get All Categories</h3>
+            <div class="curl-command">curl -X GET http://localhost:3000/api/categories</div>
+            <button class="test-btn" onclick="testAPI('GET', '/categories', null, 'get-categories')">Test API</button>
+            <div id="response-get-categories" class="response" style="display: none;"></div>
+        </div>
+    </div>
+
+    <!-- ANALYTICS & STATS -->
+    <div class="section">
+        <h2>📊 ANALYTICS & STATISTICS</h2>
+        
+        <!-- PLATFORM STATS -->
+        <div class="operation read">
+            <h3><span class="method get">GET</span> Platform Statistics</h3>
+            <div class="curl-command">curl -X GET http://localhost:3000/api/stats</div>
+            <button class="test-btn" onclick="testAPI('GET', '/stats', null, 'get-stats')">Test API</button>
+            <div id="response-get-stats" class="response" style="display: none;"></div>
+        </div>
+    </div>
+
+    <!-- COMPLETE TEST -->
+    <div class="section">
+        <h2>🏆 Complete CRUD Test Suite</h2>
+        <p>Run comprehensive testing of all CRUD operations:</p>
+        <div style="margin: 1rem 0;">
+            <button class="test-btn" onclick="runFullCRUDTest()" style="background: #28a745; padding: 12px 24px; font-size: 1rem;">
+                🚀 Run Complete CRUD Test
+            </button>
+            <button class="test-btn" onclick="clearAllResponses()" style="background: #6c757d;">
+                🧹 Clear All Results
+            </button>
+            <button class="test-btn" onclick="exportResults()" style="background: #17a2b8;">
+                📄 Export Test Results
+            </button>
+        </div>
+        <div id="full-test-progress" class="progress-log" style="display: none;"></div>
+        <div id="dynamic-responses"></div>
+    </div>
+
+    <script>
+        const API_BASE = 'http://localhost:3000/api';
+        let createdJobId = null;
+        let createdApplicationId = null;
+        let testResults = [];
+        let totalTests = 0;
+        let successfulTests = 0;
+
+        // Check server status on load
+        window.onload = function() {
+            console.log('🔍 Starting server check...');
+            setTimeout(checkServerStatus, 1000);
+            updateStats();
+        };
+
+        async function checkServerStatus() {
+            try {
+                console.log('🔍 Checking server at:', `${API_BASE}/health`);
+                
+                const healthResponse = await fetch(`${API_BASE}/health`, {
+                    method: 'GET',
+                    headers: {
+                        'Accept': 'application/json',
+                        'Content-Type': 'application/json'
+                    },
+                    mode: 'cors',
+                    cache: 'no-cache'
+                });
+                
+                if (!healthResponse.ok) {
+                    throw new Error(`HTTP ${healthResponse.status}: ${healthResponse.statusText}`);
+                }
+                
+                const healthData = await healthResponse.json();
+                console.log('✅ Health data:', healthData);
+                
+                document.getElementById('serverStatus').innerHTML = 
+                    `<span class="status success">✅ Server Running (${healthData.status}) - Database: ${healthData.database} - CORS: ${healthData.cors || 'enabled'}</span>`;
+                    
+            } catch (error) {
+                console.error('❌ Server check failed:', error);
+                
+                let errorMessage = error.message;
+                let troubleshooting = 'Make sure server is running on port 3000 and CORS is enabled';
+                
+                if (error.name === 'TypeError' && error.message.includes('fetch')) {
+                    errorMessage = 'Cannot connect to server';
+                } else if (error.message.includes('CORS')) {
+                    errorMessage = 'CORS policy error';
+                    troubleshooting = 'Server CORS configuration issue';
+                }
+                
+                document.getElementById('serverStatus').innerHTML = 
+                    `<span class="status error">❌ ${errorMessage} - ${troubleshooting}</span>`;
+            }
+        }
+
+        function updateStats() {
+            document.getElementById('testsRun').textContent = totalTests;
+            document.getElementById('successRate').textContent = 
+                totalTests > 0 ? Math.round((successfulTests / totalTests) * 100) + '%' : '0%';
+        }
+
+        // FIXED: Generic API test function - no more event.target errors
+        async function testAPI(method, endpoint, data = null, responseId = null) {
+            if (!responseId) {
+                responseId = endpoint.replace(/[^a-zA-Z0-9]/g, '-').toLowerCase();
+            }
+            
+            let responseDiv = document.getElementById(`response-${responseId}`);
+            
+            if (!responseDiv) {
+                responseDiv = document.createElement('div');
+                responseDiv.className = 'response';
+                responseDiv.id = `response-${responseId}`;
+                
+                // FIXED: Smart container detection instead of event.target
+                let targetContainer = document.getElementById('dynamic-responses');
+                
+                // If dynamic-responses doesn't exist, create it
+                if (!targetContainer) {
+                    targetContainer = document.createElement('div');
+                    targetContainer.id = 'dynamic-responses';
+                    targetContainer.style.margin = '1rem 0';
+                    
+                    const progressDiv = document.getElementById('full-test-progress');
+                    if (progressDiv) {
+                        progressDiv.parentNode.appendChild(targetContainer);
+                    } else {
+                        document.body.appendChild(targetContainer);
+                    }
+                }
+                
+                targetContainer.appendChild(responseDiv);
+            }
+
+            responseDiv.style.display = 'block';
+            responseDiv.innerHTML = `<div style="color: #ffc107;">⏳ Testing ${method} ${endpoint}...</div>`;
+
+            totalTests++;
+
+            try {
+                const url = `${API_BASE}${endpoint}`;
+                console.log(`🔍 Testing: ${method} ${url}`);
+                
+                const options = {
+                    method: method,
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    mode: 'cors'
+                };
+
+                if (data) {
+                    options.body = JSON.stringify(data);
+                    console.log('📦 Request data:', data);
+                }
+
+                const startTime = Date.now();
+                const response = await fetch(url, options);
+                const endTime = Date.now();
+                const responseTime = endTime - startTime;
+                
+                console.log(`📡 Response: ${response.status} ${response.statusText} (${responseTime}ms)`);
+                
+                let result;
+                const contentType = response.headers.get('content-type');
+                
+                if (contentType && contentType.includes('application/json')) {
+                    result = await response.json();
+                } else {
+                    const text = await response.text();
+                    result = { error: 'Non-JSON response', content: text };
+                }
+                
+                console.log('📋 Response data:', result);
+                
+                const statusColor = response.ok ? '#68d391' : '#f56565';
+                const bgColor = response.ok ? '#1a202c' : '#2d1b1b';
+                
+                responseDiv.innerHTML = `
+                    <div style="color: #e2e8f0; margin-bottom: 10px; border-bottom: 1px solid #4a5568; padding-bottom: 8px;">
+                        <strong>${method} ${endpoint}</strong>
+                    </div>
+                    <div style="color: #e2e8f0; margin-bottom: 10px;">
+                        <strong>Status:</strong> <span style="color: ${statusColor}">${response.status} ${response.statusText}</span>
+                        <span style="margin-left: 20px;">⚡ ${responseTime}ms</span>
+                    </div>
+                    <div style="color: #a0aec0; margin-bottom: 5px;"><strong>Response:</strong></div>
+                    <pre style="color: ${statusColor}; white-space: pre-wrap; max-height: 200px; overflow-y: auto;">${JSON.stringify(result, null, 2)}</pre>
+                `;
+                
+                responseDiv.style.background = bgColor;
+                
+                if (response.ok) {
+                    successfulTests++;
+                }
+
+                testResults.push({
+                    method,
+                    endpoint,
+                    status: response.status,
+                    success: response.ok,
+                    responseTime,
+                    timestamp: new Date().toISOString()
+                });
+
+                updateStats();
+                return result;
+
+            } catch (error) {
+                console.error('❌ API test failed:', error);
+                
+                responseDiv.innerHTML = `
+                    <div style="color: #e2e8f0; margin-bottom: 10px; border-bottom: 1px solid #4a5568; padding-bottom: 8px;">
+                        <strong>${method} ${endpoint}</strong>
+                    </div>
+                    <div style="color: #f56565;"><strong>Error:</strong> ${error.message}</div>
+                    <div style="color: #a0aec0; margin-top: 10px;">
+                        <strong>Error Type:</strong> ${error.name}<br>
+                        <strong>Possible Causes:</strong><br>
+                        • Server not running on port 3000<br>
+                        • CORS configuration issue<br>
+                        • Network connectivity problem<br>
+                        • Endpoint not implemented
+                    </div>
+                    <div style="color: #ffc107; margin-top: 10px;">
+                        <strong>Debug Info:</strong><br>
+                        URL: ${API_BASE}${endpoint}<br>
+                        Method: ${method}<br>
+                        Time: ${new Date().toISOString()}
+                    </div>
+                `;
+                responseDiv.style.background = '#2d1b1b';
+                
+                testResults.push({
+                    method,
+                    endpoint,
+                    error: error.message,
+                    success: false,
+                    timestamp: new Date().toISOString()
+                });
+
+                updateStats();
+                return null;
+            }
+        }
+
+        // Specific CRUD operations
+        async function createUser() {
+            const userData = {
+                firebaseUid: "test-student-123",
+                email: "test.student@university.edu",
+                displayName: "Test Student",
+                userType: "student",
+                profile: {
+                    student: {
+                        university: "Test University",
+                        major: "Computer Science",
+                        graduationYear: 2025,
+                        skills: ["JavaScript", "React", "Node.js"],
+                        preferredHours: "5-10 hours",
+                        workModel: "hybrid",
+                        hourlyRate: 15
+                    }
+                }
+            };
+            return await testAPI('POST', '/users', userData, 'create-user');
+        }
+
+        async function updateUser() {
+            const updateData = {
+                displayName: "Updated Test Student",
+                profile: {
+                    student: {
+                        university: "Updated University",
+                        major: "Software Engineering",
+                        skills: ["JavaScript", "React", "Node.js", "Python"],
+                        hourlyRate: 18
+                    }
+                }
+            };
+            return await testAPI('PUT', '/users/test-student-123', updateData, 'update-user');
+        }
+
+        async function createJob() {
+            const jobData = {
+                title: "CRUD Demo - Frontend Developer",
+                description: "This is a test job posting created via CRUD demo for demonstration purposes.",
+                category: "Software/Web Development",
+                companyName: "Demo Company Inc.",
+                companyType: "startup",
+                workModel: "hybrid",
+                duration: {
+                    estimatedHours: "5-10 hours/week"
+                },
+                compensation: {
+                    type: "hourly",
+                    amount: 20,
+                    currency: "USD"
+                },
+                requirements: {
+                    skills: ["React", "JavaScript", "HTML/CSS"],
+                    experience: "beginner"
+                },
+                benefits: ["Flexible schedule", "Learning opportunities"],
+                employerId: "demo-employer-123",
+                status: "open"
+            };
+            
+            const result = await testAPI('POST', '/jobs', jobData, 'create-job');
+            if (result && result._id) {
+                createdJobId = result._id;
+                console.log('✅ Created job ID:', createdJobId);
+            } else if (result && result.job && result.job._id) {
+                createdJobId = result.job._id;
+                console.log('✅ Created job ID (nested):', createdJobId);
+            }
+            return result;
+        }
+
+        async function getJobById() {
+            if (!createdJobId) {
+                alert('❌ Please create a job first by running the "Create Job Posting" test!');
+                return;
+            }
+            return await testAPI('GET', `/jobs/${createdJobId}`, null, 'get-job-by-id');
+        }
+
+        async function updateJob() {
+            if (!createdJobId) {
+                alert('❌ Please create a job first by running the "Create Job Posting" test!');
+                return;
+            }
+            
+            const updateData = {
+                title: "UPDATED - Senior Frontend Developer",
+                description: "Updated job description with more requirements and better compensation.",
+                compensation: {
+                    type: "hourly",
+                    amount: 25,
+                    currency: "USD"
+                },
+                status: "open"
+            };
+            
+            return await testAPI('PUT', `/jobs/${createdJobId}`, updateData, 'update-job');
+        }
+
+        async function deleteJob() {
+            if (!createdJobId) {
+                alert('❌ Please create a job first by running the "Create Job Posting" test!');
+                return;
+            }
+            return await testAPI('DELETE', `/jobs/${createdJobId}`, null, 'delete-job');
+        }
+
+        async function createApplication() {
+            if (!createdJobId) {
+                alert('❌ Please create a job first by running the "Create Job Posting" test!');
+                return;
+            }
+            
+            const applicationData = {
+                jobId: createdJobId,
+                studentId: "test-student-123",
+                coverLetter: "This is a demo application submitted through CRUD testing. I am very interested in this position and believe my skills align perfectly with the requirements.",
+                proposedRate: 18,
+                availability: "Available 8-10 hours per week, flexible with timing"
+            };
+            
+            const result = await testAPI('POST', '/applications', applicationData, 'create-application');
+            if (result && result._id) {
+                createdApplicationId = result._id;
+                console.log('✅ Created application ID:', createdApplicationId);
+            } else if (result && result.application && result.application._id) {
+                createdApplicationId = result.application._id;
+                console.log('✅ Created application ID (nested):', createdApplicationId);
+            }
+            return result;
+        }
+
+        async function updateApplication() {
+            if (!createdApplicationId) {
+                alert('❌ Please create an application first!');
+                return;
+            }
+            
+            const updateData = {
+                status: "under-review",
+                feedback: "Great application! We are reviewing your profile and will get back to you soon."
+            };
+            
+            return await testAPI('PUT', `/applications/${createdApplicationId}`, updateData, 'update-application');
+        }
+
+        async function deleteApplication() {
+            if (!createdApplicationId) {
+                alert('❌ Please create an application first!');
+                return;
+            }
+            return await testAPI('DELETE', `/applications/${createdApplicationId}`, null, 'delete-application');
+        }
+
+        async function checkAllEndpoints() {
+            const progressDiv = document.getElementById('full-test-progress');
+            progressDiv.style.display = 'block';
+            progressDiv.innerHTML = '<h3>🔍 Testing All Endpoints...</h3>';
+
+            const quickTests = [
+                { name: 'Health Check', func: () => testAPI('GET', '/health', null, 'quick-health') },
+                { name: 'Root API', func: () => testAPI('GET', '', null, 'quick-root') },
+                { name: 'Get Categories', func: () => testAPI('GET', '/categories', null, 'quick-categories') },
+                { name: 'Get Jobs', func: () => testAPI('GET', '/jobs?page=1&limit=3', null, 'quick-jobs') },
+                { name: 'Get Stats', func: () => testAPI('GET', '/stats', null, 'quick-stats') },
+                { name: 'Get Users', func: () => testAPI('GET', '/users?page=1&limit=3', null, 'quick-users') }
+            ];
+
+            for (const test of quickTests) {
+                progressDiv.innerHTML += `<div>⏳ Testing ${test.name}...</div>`;
+                await test.func();
+                await new Promise(resolve => setTimeout(resolve, 500));
+            }
+
+            progressDiv.innerHTML += '<div style="color: #28a745; font-weight: bold; margin-top: 10px;">✅ Endpoint check complete!</div>';
+        }
+
+        // Full CRUD test sequence
+        async function runFullCRUDTest() {
+            const progressDiv = document.getElementById('full-test-progress');
+            progressDiv.style.display = 'block';
+            progressDiv.innerHTML = '<h3>🚀 Running Complete CRUD Test Suite...</h3>';
+
+            const tests = [
+                { name: '❤️ Health Check', func: () => testAPI('GET', '/health', null, 'test-health') },
+                { name: '📡 Root API', func: () => testAPI('GET', '', null, 'test-root') },
+                { name: '👤 Create User', func: createUser },
+                { name: '👤 Get User', func: () => testAPI('GET', '/users/test-student-123', null, 'test-get-user') },
+                { name: '👤 Get All Users', func: () => testAPI('GET', '/users?page=1&limit=5', null, 'test-get-all-users') },
+                { name: '👤 Update User', func: updateUser },
+                { name: '💼 Create Job', func: createJob },
+                { name: '💼 Get All Jobs', func: () => testAPI('GET', '/jobs?page=1&limit=5', null, 'test-get-jobs') },
+                { name: '💼 Get Single Job', func: getJobById },
+                { name: '💼 Search Jobs', func: () => testAPI('GET', '/jobs?category=Software/Web%20Development&search=React', null, 'test-search-jobs') },
+                { name: '💼 Update Job', func: updateJob },
+                { name: '📝 Create Application', func: createApplication },
+                { name: '📝 Get User Applications', func: () => testAPI('GET', '/users/test-student-123/applications', null, 'test-get-user-applications') },
+                { name: '📝 Update Application', func: updateApplication },
+                { name: '📂 Get Categories', func: () => testAPI('GET', '/categories', null, 'test-get-categories') },
+                { name: '📊 Get Statistics', func: () => testAPI('GET', '/stats', null, 'test-get-stats') },
+                { name: '🗑️ Delete Application', func: deleteApplication },
+                { name: '🗑️ Delete Job', func: deleteJob },
+                { name: '🗑️ Delete User', func: () => testAPI('DELETE', '/users/test-student-123', null, 'test-delete-user') }
+            ];
+
+            let results = [];
+            
+            for (let i = 0; i < tests.length; i++) {
+                const test = tests[i];
+                progressDiv.innerHTML += `<div>⏳ Running: ${test.name}...</div>`;
+                
+                try {
+                    const result = await test.func();
+                    const status = result ? '✅' : '❌';
+                    results.push(`${status} ${test.name}`);
+                    progressDiv.innerHTML += `<div style="color: ${result ? '#28a745' : '#dc3545'}">${status} ${test.name} - Completed</div>`;
+                } catch (error) {
+                    results.push(`❌ ${test.name} - Error: ${error.message}`);
+                    progressDiv.innerHTML += `<div style="color: #dc3545">❌ ${test.name} - Error: ${error.message}</div>`;
+                }
+                
+                await new Promise(resolve => setTimeout(resolve, 300));
+            }
+
+            const successful = results.filter(r => r.includes('✅')).length;
+            const failed = results.filter(r => r.includes('❌')).length;
+            const successRate = Math.round((successful / tests.length) * 100);
+
+            progressDiv.innerHTML += `
+                <div style="background: #e6fffa; border: 1px solid #38b2ac; padding: 1rem; border-radius: 4px; margin-top: 1rem;">
+                    <h3>🎉 Complete CRUD Test Results:</h3>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin: 10px 0;">
+                        <div style="background: #d4edda; padding: 8px; border-radius: 4px;">
+                            <strong>Total Tests:</strong> ${tests.length}
+                        </div>
+                        <div style="background: #d1ecf1; padding: 8px; border-radius: 4px;">
+                            <strong>Successful:</strong> ${successful}
+                        </div>
+                        <div style="background: #f8d7da; padding: 8px; border-radius: 4px;">
+                            <strong>Failed:</strong> ${failed}
+                        </div>
+                        <div style="background: #fff3cd; padding: 8px; border-radius: 4px;">
+                            <strong>Success Rate:</strong> ${successRate}%
+                        </div>
+                    </div>
+                    <details style="margin-top: 10px;">
+                        <summary style="cursor: pointer; font-weight: bold;">📋 Detailed Results</summary>
+                        <div style="margin-top: 10px;">
+                            ${results.map(r => `<div>${r}</div>`).join('')}
+                        </div>
+                    </details>
+                </div>
+            `;
+        }
+
+        function clearAllResponses() {
+            document.querySelectorAll('.response').forEach(div => {
+                div.style.display = 'none';
+                div.innerHTML = '';
+            });
+            
+            document.getElementById('full-test-progress').style.display = 'none';
+            document.getElementById('full-test-progress').innerHTML = '';
+            
+            document.getElementById('dynamic-responses').innerHTML = '';
+            
+            testResults = [];
+            totalTests = 0;
+            successfulTests = 0;
+            updateStats();
+            
+            console.log('🧹 All test results cleared');
+        }
+
+        function exportResults() {
+            if (testResults.length === 0) {
+                alert('❌ No test results to export. Run some tests first!');
+                return;
+            }
+
+            const exportData = {
+                summary: {
+                    totalTests: totalTests,
+                    successfulTests: successfulTests,
+                    failedTests: totalTests - successfulTests,
+                    successRate: Math.round((successfulTests / totalTests) * 100),
+                    exportDate: new Date().toISOString()
+                },
+                results: testResults
+            };
+
+            const dataStr = JSON.stringify(exportData, null, 2);
+            const dataBlob = new Blob([dataStr], {type: 'application/json'});
+            
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(dataBlob);
+            link.download = `campusgigs-crud-test-results-${new Date().toISOString().split('T')[0]}.json`;
+            link.click();
+            
+            console.log('📄 Test results exported successfully');
+        }
+    </script>
+</body>
+</html>
