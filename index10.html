@@ -1,0 +1,2486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BigBrandings - Complete Digital Marketing Showcase</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: #120A04;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* =============== HERO SECTION (INDEX2) =============== */
+        .hero-section {
+            background: radial-gradient(circle at center, #1a0e0a, #120A04);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .hero-container {
+            text-align: center;
+            padding: 2rem;
+            max-width: 1200px;
+            width: 100%;
+            position: relative;
+            z-index: 2;
+            transform: translateY(-80px);
+        }
+
+        .hero-title {
+            font-size: 4.2rem;
+            font-weight: 800;
+            color: white;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: -1px;
+            opacity: 0;
+            transform: translateY(50px);
+            animation: fadeInUp 1s ease-out 0.3s forwards;
+        }
+
+        .hero-subtitle {
+            font-size: 4.2rem;
+            font-weight: 900;
+            color: #FF7700;
+            line-height: 1;
+            margin-bottom: 2.5rem;
+            text-transform: uppercase;
+            letter-spacing: -2px;
+            min-height: 5.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .typewriter {
+            border-right: 3px solid #FF7700;
+            padding-right: 5px;
+            animation: blink 1s infinite;
+        }
+
+        .hero-description {
+            font-size: 1.5rem;
+            font-weight: 400;
+            color: white;
+            margin-bottom: 3rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1s ease-out 1s forwards;
+        }
+
+        .cta-button {
+            background: linear-gradient(135deg, #FF7700, #ff9933);
+            color: white;
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 600;
+            padding: 1.2rem 2.5rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(255, 119, 0, 0.3);
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1s ease-out 1.3s forwards;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.6s;
+        }
+
+        .cta-button:hover::before {
+            left: 100%;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(255, 119, 0, 0.4);
+        }
+
+        .trust-text {
+            margin-top: 4rem;
+            padding-top: 2rem;
+            border-top: 2px solid #FF7700;
+            color: white;
+            font-size: 1.1rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            opacity: 0;
+            animation: fadeInUp 1s ease-out 1.6s forwards;
+        }
+
+        .floating-elements {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .floating-element {
+            position: absolute;
+            background: rgba(255, 119, 0, 0.1);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .floating-element:nth-child(1) {
+            width: 80px;
+            height: 80px;
+            top: 20%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .floating-element:nth-child(2) {
+            width: 60px;
+            height: 60px;
+            top: 60%;
+            right: 15%;
+            animation-delay: 2s;
+        }
+
+        .floating-element:nth-child(3) {
+            width: 100px;
+            height: 100px;
+            bottom: 20%;
+            left: 15%;
+            animation-delay: 4s;
+        }
+
+        .floating-element:nth-child(4) {
+            width: 40px;
+            height: 40px;
+            top: 15%;
+            right: 20%;
+            animation-delay: 1s;
+        }
+
+        /* =============== WORK PROCESS SECTION (INDEX3) =============== */
+        .process-section {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 6rem 2rem;
+            background: #120A04;
+        }
+
+        .process-header {
+            text-align: center;
+            margin-bottom: 6rem;
+        }
+
+        .process-title {
+            font-size: 3rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .process-highlight {
+            color: #FF7700;
+        }
+
+        .process-subtitle {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.7);
+            font-weight: 400;
+        }
+
+        .process-flow {
+            position: relative;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: repeat(2, 1fr);
+            gap: 8rem 6rem;
+            min-height: 900px;
+            margin-top: 4rem;
+        }
+
+        .process-step {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease;
+            z-index: 10;
+        }
+
+        .process-step.animate {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .step-circle {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 2rem;
+            position: relative;
+            z-index: 15;
+            box-shadow: 0 10px 30px rgba(255, 119, 0, 0.3);
+            background: linear-gradient(135deg, #FF7700, #ff9933);
+        }
+
+        .step-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: white;
+            margin-bottom: 1.5rem;
+        }
+
+        .step-description {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.6;
+            max-width: 280px;
+        }
+
+        .step-1 { grid-column: 1; grid-row: 1; order: 1; }
+        .step-2 { grid-column: 2; grid-row: 1; order: 2; }
+        .step-3 { grid-column: 3; grid-row: 1; order: 3; }
+        .step-4 { grid-column: 3; grid-row: 2; order: 4; }
+        .step-5 { grid-column: 2; grid-row: 2; order: 5; }
+        .step-6 { grid-column: 1; grid-row: 2; order: 6; }
+
+        /* =============== DIGITAL MARKETING TEAM SECTION (INDEX4) =============== */
+        .team-section {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 6rem 2rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6rem;
+            align-items: center;
+            min-height: 600px;
+            background: #120A04;
+        }
+
+        .carousel-container {
+            position: relative;
+            perspective: 1000px;
+            height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .carousel-wrapper {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transform: rotateY(-15deg) rotateX(5deg);
+            transform-style: preserve-3d;
+        }
+
+        .carousel-shadow {
+            position: absolute;
+            top: -20px;
+            left: 0;
+            right: 0;
+            height: 80px;
+            background: linear-gradient(180deg, 
+                rgba(255, 119, 0, 0.3) 0%, 
+                rgba(255, 119, 0, 0.1) 50%, 
+                transparent 100%
+            );
+            border-radius: 20px;
+            z-index: 1;
+            filter: blur(15px);
+        }
+
+        .carousel {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            border-radius: 20px;
+            z-index: 2;
+        }
+
+        .carousel-track {
+            display: flex;
+            flex-direction: column;
+            height: 200%;
+            animation: scrollUp 15s linear infinite;
+        }
+
+        .carousel-item {
+            background: linear-gradient(135deg, rgba(255, 119, 0, 0.15), rgba(255, 119, 0, 0.05));
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 119, 0, 0.2);
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            min-height: 140px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .carousel-item:hover {
+            background: linear-gradient(135deg, rgba(255, 119, 0, 0.25), rgba(255, 119, 0, 0.1));
+            border-color: rgba(255, 119, 0, 0.4);
+            transform: scale(1.02);
+        }
+
+        .item-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #FF7700;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+        }
+
+        .item-subtitle {
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.8);
+            font-weight: 400;
+            font-style: italic;
+        }
+
+        .content-section {
+            opacity: 0;
+            transform: translateX(50px);
+            animation: fadeInLeft 1s ease-out 0.5s forwards;
+        }
+
+        .section-title {
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 2rem;
+            line-height: 1.2;
+        }
+
+        .section-description {
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.8;
+            margin-bottom: 3rem;
+        }
+
+        .features-list {
+            list-style: none;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 1.5rem;
+            opacity: 0;
+            transform: translateX(30px);
+            animation: fadeInLeft 0.8s ease-out forwards;
+        }
+
+        .feature-item:nth-child(1) { animation-delay: 1s; }
+        .feature-item:nth-child(2) { animation-delay: 1.2s; }
+        .feature-item:nth-child(3) { animation-delay: 1.4s; }
+        .feature-item:nth-child(4) { animation-delay: 1.6s; }
+        .feature-item:nth-child(5) { animation-delay: 1.8s; }
+
+        .feature-bullet {
+            width: 8px;
+            height: 8px;
+            background: #FF7700;
+            border-radius: 50%;
+            margin-right: 1rem;
+            margin-top: 0.5rem;
+            flex-shrink: 0;
+        }
+
+        .feature-text {
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 500;
+            line-height: 1.6;
+        }
+
+        /* =============== PHYSICS DASHBOARD SECTION (INDEX5) =============== */
+        .stats-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 6rem 2rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6rem;
+            align-items: start;
+            min-height: 80vh;
+            position: relative;
+            z-index: 2;
+            background: #120A04;
+        }
+
+        .physics-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 80vh;
+            pointer-events: auto;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .physics-blob {
+            position: absolute;
+            width: 120px;
+            height: 60px;
+            border-radius: 40px 25px 40px 25px;
+            cursor: grab;
+            user-select: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.7rem;
+            color: rgba(0, 0, 0, 0.8);
+            text-align: center;
+            transition: transform 0.1s ease-out;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+            padding: 0.4rem;
+        }
+
+        .physics-blob:active {
+            cursor: grabbing;
+            transform: scale(1.1);
+        }
+
+        .physics-blob.dragging {
+            z-index: 1000;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .blob-type-1 {
+            background: linear-gradient(135deg, #FF7700, #ff9933);
+        }
+
+        .blob-type-2 {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+        }
+
+        .blob-type-3 {
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+        }
+
+        .blob-type-4 {
+            background: linear-gradient(135deg, #4facfe, #00f2fe);
+        }
+
+        .blob-type-5 {
+            background: linear-gradient(135deg, #43e97b, #38f9d7);
+        }
+
+        .blob-type-6 {
+            background: linear-gradient(135deg, #fa709a, #fee140);
+        }
+
+        .stats-section {
+            padding: 2rem 0;
+        }
+
+        .stat-item {
+            margin-bottom: 3rem;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1s ease-out forwards;
+        }
+
+        .stat-item:nth-child(1) { animation-delay: 0.3s; }
+        .stat-item:nth-child(2) { animation-delay: 0.6s; }
+
+        .stat-number {
+            font-size: 4rem;
+            font-weight: 900;
+            color: white;
+            line-height: 1;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .arrow-icon {
+            width: 20px;
+            height: 20px;
+            stroke: rgba(255, 255, 255, 0.7);
+            stroke-width: 2;
+        }
+
+        .company-section {
+            display: flex;
+            flex-direction: column;
+            gap: 2.5rem;
+            padding: 2rem 0;
+        }
+
+        .company-item {
+            opacity: 0;
+            transform: translateX(50px);
+            animation: fadeInRight 1s ease-out forwards;
+        }
+
+        .company-item:nth-child(1) { animation-delay: 1.2s; }
+        .company-item:nth-child(2) { animation-delay: 1.5s; }
+        .company-item:nth-child(3) { animation-delay: 1.8s; }
+
+        .company-name {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 0.5rem;
+            line-height: 1.1;
+        }
+
+        .company-service {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.8);
+            font-weight: 400;
+        }
+
+        /* =============== SERVICES SHOWCASE SECTION (INDEX6) =============== */
+        .services-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 6rem 2rem;
+            background: #120A04;
+        }
+
+        .services-header {
+            text-align: center;
+            margin-bottom: 4rem;
+            position: relative;
+        }
+
+        .services-title {
+            font-size: 4rem;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: -2px;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.8s ease-out 0.2s forwards;
+        }
+
+        .services-highlight {
+            background: linear-gradient(135deg, #FF7700, #ff9933);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .services-subtitle {
+            font-size: 1.3rem;
+            color: rgba(255, 255, 255, 0.7);
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.8s ease-out 0.5s forwards;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .service-card {
+            position: relative;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 2rem;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(50px);
+            animation: cardSlideUp 0.8s ease-out forwards;
+        }
+
+        .service-card:nth-child(1) { animation-delay: 0.1s; }
+        .service-card:nth-child(2) { animation-delay: 0.2s; }
+        .service-card:nth-child(3) { animation-delay: 0.3s; }
+        .service-card:nth-child(4) { animation-delay: 0.4s; }
+        .service-card:nth-child(5) { animation-delay: 0.5s; }
+        .service-card:nth-child(6) { animation-delay: 0.6s; }
+        .service-card:nth-child(7) { animation-delay: 0.7s; }
+        .service-card:nth-child(8) { animation-delay: 0.8s; }
+        .service-card:nth-child(9) { animation-delay: 0.9s; }
+        .service-card:nth-child(10) { animation-delay: 1s; }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(255, 119, 0, 0.1), transparent);
+            opacity: 0;
+            transition: all 0.4s ease;
+            border-radius: 20px;
+        }
+
+        .service-card:hover::before {
+            opacity: 1;
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(255, 119, 0, 0.3);
+            background: rgba(255, 255, 255, 0.05);
+            box-shadow: 
+                0 20px 40px rgba(0, 0, 0, 0.3),
+                0 0 0 1px rgba(255, 119, 0, 0.2),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        }
+
+        .service-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .service-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #FF7700, #ff9933);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            transition: all 0.4s ease;
+            box-shadow: 0 8px 25px rgba(255, 119, 0, 0.3);
+        }
+
+        .service-card:hover .service-icon {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 12px 35px rgba(255, 119, 0, 0.5);
+        }
+
+        .service-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: white;
+            text-transform: uppercase;
+            letter-spacing: -0.5px;
+            transition: color 0.3s ease;
+        }
+
+        .service-card:hover .service-title {
+            color: #FF7700;
+        }
+
+        .service-description {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.6;
+            font-weight: 400;
+            transition: color 0.3s ease;
+        }
+
+        .service-card:hover .service-description {
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .icon-website::before { content: "🌐"; }
+        .icon-graphics::before { content: "🎨"; }
+        .icon-content::before { content: "✍️"; }
+        .icon-facebook::before { content: "📱"; }
+        .icon-seo::before { content: "🔍"; }
+        .icon-social::before { content: "📢"; }
+        .icon-video::before { content: "🎬"; }
+        .icon-influencer::before { content: "👥"; }
+        .icon-project::before { content: "📊"; }
+        .icon-communication::before { content: "💬"; }
+
+        /* =============== WHY CHOOSE US SECTION (INDEX7) =============== */
+        .choose-us-container {
+            position: relative;
+            z-index: 10;
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 6rem 2rem;
+            background: #120A04;
+        }
+
+        .choose-header {
+            text-align: center;
+            margin-bottom: 6rem;
+            position: relative;
+        }
+
+        .main-title {
+            font-size: 4rem;
+            font-weight: 900;
+            color: white;
+            text-transform: uppercase;
+            letter-spacing: -3px;
+            margin-bottom: 2rem;
+            position: relative;
+            opacity: 0;
+            animation: explosiveEntry 2s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+        }
+
+        .title-highlight {
+            background: linear-gradient(135deg, #FF7700, #ff9933, #FFB366);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+        }
+
+        .title-highlight::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: linear-gradient(90deg, #FF7700, #ff9933);
+            border-radius: 3px;
+            animation: underlineExpand 1s ease-out 1s forwards;
+            transform: scaleX(0);
+        }
+
+        .choose-subtitle {
+            font-size: 1.3rem;
+            color: rgba(255, 255, 255, 0.8);
+            max-width: 800px;
+            margin: 0 auto;
+            opacity: 0;
+            animation: slideInUp 1s ease-out 0.5s forwards;
+        }
+
+        .choose-features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 4rem;
+            perspective: 1000px;
+        }
+
+        .choose-feature-card {
+            position: relative;
+            background: rgba(255, 255, 255, 0.03);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 25px;
+            padding: 2rem;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(100px) rotateX(15deg);
+            animation: cardRise 1s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+
+        .choose-feature-card:nth-child(1) { animation-delay: 0.2s; }
+        .choose-feature-card:nth-child(2) { animation-delay: 0.4s; }
+        .choose-feature-card:nth-child(3) { animation-delay: 0.6s; }
+        .choose-feature-card:nth-child(4) { animation-delay: 0.8s; }
+        .choose-feature-card:nth-child(5) { animation-delay: 1s; }
+
+        .choose-feature-card:hover {
+            transform: translateY(-15px);
+            border-color: rgba(255, 119, 0, 0.6);
+            box-shadow: 
+                0 25px 50px rgba(0, 0, 0, 0.4),
+                0 0 40px rgba(255, 119, 0, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        }
+
+        .choose-feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            display: block;
+            animation: bounce 2s infinite;
+            transition: all 0.3s ease;
+        }
+
+        .choose-feature-card:hover .choose-feature-icon {
+            transform: scale(1.1);
+            animation-play-state: paused;
+        }
+
+        .choose-feature-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: -1px;
+            transition: all 0.3s ease;
+        }
+
+        .choose-feature-card:hover .choose-feature-title {
+            color: #FF7700;
+        }
+
+        .choose-feature-description {
+            font-size: 0.95rem;
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.6;
+            transition: all 0.3s ease;
+        }
+
+        .choose-feature-card:hover .choose-feature-description {
+            color: white;
+        }
+
+        /* =============== WEBSITE DESIGN STICKY SECTION =============== */
+        .website-design-section {
+            position: relative;
+            background: #120A04;
+            padding: 4rem 0;
+        }
+
+        .website-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            position: relative;
+        }
+
+        .website-image-column {
+            width: 60%;
+            padding-right: 2rem;
+        }
+
+        .website-image {
+            width: 100%;
+            height: 3000px; /* Changed from 120vh to 100vh for full viewport height */
+            object-fit: cover;
+            object-position: top;
+            display: block;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(255, 119, 0, 0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .website-image:hover {
+            transform: scale(1.02);
+        }
+
+        .website-content-column {
+            width: 40%;
+            position: relative;
+        }
+
+        .website-content-sticky {
+            position: sticky;
+            top: 10vh;
+            padding: 4rem 2rem;
+            height: fit-content;
+        }
+
+        .website-content {
+            opacity: 0;
+            transform: translateX(50px);
+            animation: slideInRight 1s ease-out 0.5s forwards;
+        }
+
+        .website-title {
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: -2px;
+            line-height: 1.1;
+        }
+
+        .website-title-highlight {
+            background: linear-gradient(135deg, #FF7700, #ff9933);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .website-description {
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.6;
+            margin-bottom: 2rem;
+        }
+
+        .website-features-list {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+
+        .website-feature-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+            opacity: 0;
+            transform: translateX(30px);
+            animation: fadeInLeft 0.8s ease-out forwards;
+        }
+
+        .website-feature-item:nth-child(1) { animation-delay: 1s; }
+        .website-feature-item:nth-child(2) { animation-delay: 1.2s; }
+        .website-feature-item:nth-child(3) { animation-delay: 1.4s; }
+        .website-feature-item:nth-child(4) { animation-delay: 1.6s; }
+        .website-feature-item:nth-child(5) { animation-delay: 1.8s; }
+
+        .website-feature-bullet {
+            width: 6px;
+            height: 6px;
+            background: #FF7700;
+            border-radius: 50%;
+            margin-right: 0.8rem;
+            margin-top: 0.4rem;
+            flex-shrink: 0;
+        }
+
+        .website-feature-text {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 500;
+            line-height: 1.5;
+        }
+
+        .website-cta-button {
+            background: linear-gradient(135deg, #FF7700, #ff9933);
+            color: white;
+            font-family: 'Outfit', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            padding: 0.8rem 1.8rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(255, 119, 0, 0.3);
+            opacity: 0;
+            animation: fadeInUp 1s ease-out 2s forwards;
+        }
+
+        .website-cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(255, 119, 0, 0.4);
+        }
+
+        /* =============== SOCIAL MEDIA SECTION (INDEX8) =============== */
+        .social-media-section {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 6rem 2rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            background: #120A04;
+            width: 100vw;
+            max-width: 100vw;
+            justify-content: center;
+        }
+
+        .social-content-area {
+            opacity: 0;
+            transform: translateX(-50px);
+            animation: slideInLeft 1s ease-out 0.5s forwards;
+        }
+
+        .social-section-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+            letter-spacing: -2px;
+            line-height: 1.1;
+        }
+
+        .social-title-highlight {
+            background: linear-gradient(135deg, #FF7700, #ff9933);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .social-section-description {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.8;
+            margin-bottom: 3rem;
+        }
+
+        .social-features-list {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+
+        .social-feature-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 1.5rem;
+            opacity: 0;
+            transform: translateX(-30px);
+            animation: fadeInLeft 0.8s ease-out forwards;
+        }
+
+        .social-feature-item:nth-child(1) { animation-delay: 1s; }
+        .social-feature-item:nth-child(2) { animation-delay: 1.2s; }
+        .social-feature-item:nth-child(3) { animation-delay: 1.4s; }
+        .social-feature-item:nth-child(4) { animation-delay: 1.6s; }
+        .social-feature-item:nth-child(5) { animation-delay: 1.8s; }
+
+        .social-feature-bullet {
+            width: 8px;
+            height: 8px;
+            background: #FF7700;
+            border-radius: 50%;
+            margin-right: 1rem;
+            margin-top: 0.5rem;
+            flex-shrink: 0;
+        }
+
+        .social-feature-text {
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 500;
+            line-height: 1.6;
+        }
+
+        .orbit-system {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            height: 600px;
+            opacity: 0;
+            animation: fadeIn 1s ease-out 0.8s forwards;
+        }
+
+        .orbit-container {
+            position: relative;
+            width: 500px;
+            height: 500px;
+        }
+
+        .orbit-path {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .orbit-path.inner {
+            width: 280px;
+            height: 280px;
+        }
+
+        .orbit-path.outer {
+            width: 420px;
+            height: 420px;
+        }
+
+        .orbit {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .inner-orbit {
+            width: 280px;
+            height: 280px;
+            animation: rotateOrbit 40s linear infinite;
+        }
+
+        .outer-orbit {
+            width: 420px;
+            height: 420px;
+            animation: rotateOrbit 60s linear infinite;
+        }
+
+        .planet-icon {
+            position: absolute;
+            width: 45px;
+            height: 45px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 119, 0, 0.4);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 10px rgba(255, 119, 0, 0.2);
+            pointer-events: none;
+        }
+
+        .inner-orbit .planet-icon {
+            animation: counterRotateInner 40s linear infinite;
+        }
+
+        .outer-orbit .planet-icon {
+            animation: counterRotateOuter 60s linear infinite;
+        }
+
+        .inner-orbit .planet-icon:nth-child(1) {
+            top: -22.5px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .inner-orbit .planet-icon:nth-child(2) {
+            top: 50%;
+            right: -22.5px;
+            transform: translateY(-50%);
+        }
+
+        .inner-orbit .planet-icon:nth-child(3) {
+            bottom: -22.5px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .inner-orbit .planet-icon:nth-child(4) {
+            top: 50%;
+            left: -22.5px;
+            transform: translateY(-50%);
+        }
+
+        .outer-orbit .planet-icon:nth-child(1) {
+            top: calc(15% - 22.5px);
+            right: calc(15% - 22.5px);
+        }
+
+        .outer-orbit .planet-icon:nth-child(2) {
+            bottom: calc(15% - 22.5px);
+            right: calc(15% - 22.5px);
+        }
+
+        .outer-orbit .planet-icon:nth-child(3) {
+            bottom: calc(15% - 22.5px);
+            left: calc(15% - 22.5px);
+        }
+
+        .outer-orbit .planet-icon:nth-child(4) {
+            top: calc(15% - 22.5px);
+            left: calc(15% - 22.5px);
+        }
+
+        /* =============== VIDEO CREATION SECTION =============== */
+        .video-creation-section {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 6rem 2rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            background: #130e07;
+            border-radius: 20px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        
+        @media (max-width: 768px) {
+            .video-creation-section {
+                grid-template-columns: 1fr;
+                padding: 3rem 1.5rem;
+                gap: 2rem;
+            }
+            
+            .video-element {
+                height: 350px;
+            }
+            
+            .video-content-title {
+                font-size: 2rem;
+                margin-bottom: 1rem;
+            }
+            
+            .video-content-description {
+                font-size: 1.1rem;
+                margin-bottom: 1.5rem;
+            }
+            
+            .website-content-sticky {
+                position: sticky !important;
+                top: 5vh !important;
+                padding: 1rem 0 !important;
+                z-index: 10 !important;
+            }
+            
+            .website-title {
+                font-size: 2rem !important;
+            }
+            
+            .website-description {
+                font-size: 0.95rem !important;
+            }
+            
+            .website-feature-text {
+                font-size: 0.85rem !important;
+            }
+        }
+
+        .video-col {
+            position: relative;
+        }
+
+        .video-element {
+            width: 100%;
+            height: 320px;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+            transition: transform 0.3s ease;
+        }
+
+        .video-element:hover {
+            transform: scale(1.02);
+        }
+
+        .video-content-col {
+            color: white;
+        }
+
+        .video-content-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #FF7700;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: -1px;
+            line-height: 1.1;
+        }
+
+        .video-content-description {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+
+        .video-features-list {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+
+        .video-feature-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+
+        .video-feature-bullet {
+            width: 8px;
+            height: 8px;
+            background: #FF7700;
+            border-radius: 50%;
+            margin-right: 1rem;
+            margin-top: 0.5rem;
+            flex-shrink: 0;
+        }
+
+        .video-feature-text {
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 500;
+            line-height: 1.6;
+        }
+        
+        /* =============== ANIMATIONS =============== */
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInRight {
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeInLeft {
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInLeft {
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes blink {
+            0%, 50% {
+                border-right-color: #FF7700;
+            }
+            51%, 100% {
+                border-right-color: transparent;
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+            25% {
+                transform: translateY(-20px) rotate(90deg);
+            }
+            50% {
+                transform: translateY(-10px) rotate(180deg);
+            }
+            75% {
+                transform: translateY(-30px) rotate(270deg);
+            }
+        }
+
+        @keyframes scrollUp {
+            0% {
+                transform: translateY(0);
+            }
+            100% {
+                transform: translateY(-50%);
+            }
+        }
+
+        @keyframes cardSlideUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes explosiveEntry {
+            0% { opacity: 0; transform: scale(0.5) rotateY(90deg); }
+            50% { transform: scale(1.1) rotateY(0deg); }
+            100% { opacity: 1; transform: scale(1) rotateY(0deg); }
+        }
+
+        @keyframes underlineExpand {
+            to { transform: scaleX(1); }
+        }
+
+        @keyframes slideInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes cardRise {
+            to {
+                opacity: 1;
+                transform: translateY(0) rotateX(0deg);
+            }
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+
+        @keyframes rotateOrbit {
+            from { transform: translate(-50%, -50%) rotate(0deg); }
+            to { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+        @keyframes counterRotateInner {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(-360deg); }
+        }
+
+        @keyframes counterRotateOuter {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(-360deg); }
+        }
+
+        /* =============== RESPONSIVE DESIGN =============== */
+        @media (max-width: 1200px) {
+            .website-container {
+                flex-direction: column;
+                padding: 2rem;
+            }
+
+            .website-image-column, 
+            .website-content-column {
+                width: 100%;
+            }
+
+            .website-image-column {
+                padding-right: 0;
+                margin-bottom: 2rem;
+            }
+
+            .website-image {
+                height: 80vh;
+            }
+
+            .website-content-sticky {
+                position: static;
+                padding: 2rem 0;
+            }
+        }
+
+        @media (max-width: 1024px) {
+            .hero-title, .hero-subtitle {
+                font-size: 3.5rem;
+            }
+
+            .process-flow {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 4rem 3rem;
+            }
+
+            .team-section, .stats-container, .social-media-section {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+                text-align: center;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .choose-features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .main-title {
+                font-size: 3.5rem;
+            }
+
+            .orbit-container {
+                width: 400px;
+                height: 400px;
+            }
+
+            .orbit-path.inner {
+                width: 220px;
+                height: 220px;
+            }
+
+            .orbit-path.outer {
+                width: 340px;
+                height: 340px;
+            }
+
+            .inner-orbit {
+                width: 220px;
+                height: 220px;
+            }
+
+            .outer-orbit {
+                width: 340px;
+                height: 340px;
+            }
+
+            .physics-blob {
+                width: 100px;
+                height: 50px;
+                font-size: 0.65rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-container {
+                transform: translateY(-60px);
+            }
+            
+            .social-media-section {
+                gap: 2rem;
+            }
+
+            .hero-title, .hero-subtitle {
+                font-size: 2.8rem;
+            }
+            
+            .hero-description {
+                font-size: 1.2rem;
+            }
+            
+            .cta-button {
+                font-size: 1.1rem;
+                padding: 1rem 2rem;
+            }
+
+            .process-flow {
+                grid-template-columns: 1fr;
+                gap: 3rem 0;
+                grid-template-rows: none;
+            }
+
+            .step-1, .step-2, .step-3, .step-4, .step-5, .step-6 {
+                grid-column: 1;
+                grid-row: auto;
+                order: initial;
+            }
+
+            .services-title {
+                font-size: 2.5rem;
+            }
+
+            .main-title {
+                font-size: 2.5rem;
+            }
+
+            .social-section-title, .section-title {
+                font-size: 2.2rem;
+            }
+
+            .website-title {
+                font-size: 2rem;
+            }
+
+            .website-description {
+                font-size: 0.95rem;
+            }
+
+            .website-feature-text {
+                font-size: 0.85rem;
+            }
+
+            .website-cta-button {
+                font-size: 0.9rem;
+                padding: 0.7rem 1.5rem;
+            }
+
+            .orbit-container {
+                width: 320px;
+                height: 320px;
+            }
+
+            .orbit-path.inner {
+                width: 180px;
+                height: 180px;
+            }
+
+            .orbit-path.outer {
+                width: 280px;
+                height: 280px;
+            }
+
+            .inner-orbit {
+                width: 180px;
+                height: 180px;
+            }
+
+            .outer-orbit {
+                width: 280px;
+                height: 280px;
+            }
+
+            .planet-icon {
+                width: 35px;
+                height: 35px;
+                font-size: 1.1rem;
+            }
+
+            .website-image {
+                height: 350px;
+            }
+
+            .physics-blob {
+                width: 90px;
+                height: 45px;
+                font-size: 0.6rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-container {
+                transform: translateY(-50px);
+            }
+            
+            .social-media-section {
+                gap: 1rem;
+                padding: 4rem 1rem;
+            }
+
+            .hero-title, .hero-subtitle {
+                font-size: 2.4rem;
+            }
+            
+            .hero-description {
+                font-size: 1rem;
+            }
+
+            .process-title {
+                font-size: 2.2rem;
+            }
+
+            .step-title {
+                font-size: 1.2rem;
+            }
+
+            .step-description {
+                font-size: 0.8rem;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .services-title {
+                font-size: 2rem;
+            }
+
+            .main-title {
+                font-size: 2rem;
+            }
+
+            .social-section-title {
+                font-size: 1.8rem;
+            }
+
+            .website-title {
+                font-size: 1.6rem;
+            }
+
+            .service-card, .choose-feature-card {
+                padding: 1.5rem;
+            }
+
+            .website-content-sticky {
+                padding: 1rem 0;
+            }
+
+            .website-feature-item {
+                margin-bottom: 0.8rem;
+            }
+
+            .website-image {
+                height: 50vh;
+            }
+
+            .physics-blob {
+                width: 80px;
+                height: 40px;
+                font-size: 0.55rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- =============== HERO SECTION (INDEX2) =============== -->
+    <section class="hero-section">
+        <div class="floating-elements">
+            <div class="floating-element"></div>
+            <div class="floating-element"></div>
+            <div class="floating-element"></div>
+            <div class="floating-element"></div>
+        </div>
+
+        <div class="hero-container">
+            <h1 class="hero-title">Leading Digital Marketing</h1>
+            <h2 class="hero-subtitle">
+                <span style="color: white;">&</span> <span id="typewriter" class="typewriter"></span>
+            </h2>
+            <p class="hero-description">
+                We make sure your brand reaches the right audience with the right strategy
+            </p>
+            <button class="cta-button">Enquire With Us</button>
+            <div class="trust-text">TRUSTED BY AMAZING BRANDS</div>
+        </div>
+    </section>
+
+    <!-- =============== WORK PROCESS SECTION (INDEX3) =============== -->
+    <section class="process-section">
+        <div class="process-header">
+            <h2 class="process-title">
+                We Always Follow The<br>
+                Standard <span class="process-highlight">Work Process</span>
+            </h2>
+            <p class="process-subtitle">We solve clients' projects in a simple & efficient way</p>
+        </div>
+
+        <div class="process-flow">
+            <div class="process-step step-1">
+                <div class="step-circle">1</div>
+                <h3 class="step-title">Planning</h3>
+                <p class="step-description">
+                    The first step in any successful digital marketing campaign is planning. This includes research into your target audience, your competitors, and your overall goals.
+                </p>
+            </div>
+
+            <div class="process-step step-2">
+                <div class="step-circle">2</div>
+                <h3 class="step-title">Strategy</h3>
+                <p class="step-description">
+                    This is where we'll determine approaches to reach your target audience and accomplish your objectives. It's crucial to choose the right digital marketing channels for your company.
+                </p>
+            </div>
+
+            <div class="process-step step-3">
+                <div class="step-circle">3</div>
+                <h3 class="step-title">Execution</h3>
+                <p class="step-description">
+                    This is where the rubber meets the road! We will start implementing your digital marketing plan for running creative campaigns, and many more.
+                </p>
+            </div>
+
+            <div class="process-step step-4">
+                <div class="step-circle">4</div>
+                <h3 class="step-title">Tracking and Analysis</h3>
+                <p class="step-description">
+                    Analysing and keeping tabs on outcomes is crucial. We will assess what's working and what's not and make modifications to enhance your performance.
+                </p>
+            </div>
+
+            <div class="process-step step-5">
+                <div class="step-circle">5</div>
+                <h3 class="step-title">Refinement</h3>
+                <p class="step-description">
+                    After analysing your outcomes, we adjust your digital marketing plan. This may include updating your website, social media, digital advertising, or other strategies.
+                </p>
+            </div>
+
+            <div class="process-step step-6">
+                <div class="step-circle">6</div>
+                <h3 class="step-title">Repeat</h3>
+                <p class="step-description">
+                    Once we've refined your business strategy and achieved your desired results, we can further restart the procedure to get even refined outcomes down the road.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- =============== DIGITAL MARKETING TEAM SECTION (INDEX4) =============== -->
+    <section class="team-section">
+        <div class="carousel-container">
+            <div class="carousel-wrapper">
+                <div class="carousel-shadow"></div>
+                <div class="carousel">
+                    <div class="carousel-track">
+                        <div class="carousel-item">
+                            <div class="item-title">Digital Strategy</div>
+                            <div class="item-subtitle">Comprehensive Digital Marketing Planning</div>
+                        </div>
+                        <div class="carousel-item">
+                            <div class="item-title">Creative Design</div>
+                            <div class="item-subtitle">Visual Branding & Creative Content Development</div>
+                        </div>
+                        <div class="carousel-item">
+                            <div class="item-title">SEO Experts</div>
+                            <div class="item-subtitle">Search Engine Optimization Specialists</div>
+                        </div>
+                        <div class="carousel-item">
+                            <div class="item-title">Social Media</div>
+                            <div class="item-subtitle">Social Media Marketing & Community Management</div>
+                        </div>
+                        <div class="carousel-item">
+                            <div class="item-title">Content Marketing</div>
+                            <div class="item-subtitle">Content Creation & Marketing Strategy</div>
+                        </div>
+                        <div class="carousel-item">
+                            <div class="item-title">PPC Advertising</div>
+                            <div class="item-subtitle">Pay-Per-Click Campaign Management</div>
+                        </div>
+                        
+                        <div class="carousel-item">
+                            <div class="item-title">Digital Strategy</div>
+                            <div class="item-subtitle">Comprehensive Digital Marketing Planning</div>
+                        </div>
+                        <div class="carousel-item">
+                            <div class="item-title">Creative Design</div>
+                            <div class="item-subtitle">Visual Branding & Creative Content Development</div>
+                        </div>
+                        <div class="carousel-item">
+                            <div class="item-title">SEO Experts</div>
+                            <div class="item-subtitle">Search Engine Optimization Specialists</div>
+                        </div>
+                        <div class="carousel-item">
+                            <div class="item-title">Social Media</div>
+                            <div class="item-subtitle">Social Media Marketing & Community Management</div>
+                        </div>
+                        <div class="carousel-item">
+                            <div class="item-title">Content Marketing</div>
+                            <div class="item-subtitle">Content Creation & Marketing Strategy</div>
+                        </div>
+                        <div class="carousel-item">
+                            <div class="item-title">PPC Advertising</div>
+                            <div class="item-subtitle">Pay-Per-Click Campaign Management</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="content-section">
+            <h2 class="section-title">Digital Marketing Experts Team</h2>
+            <p class="section-description">
+                Our team comprises certified digital marketing professionals specializing in 
+                comprehensive marketing strategies, creative content development, and data-driven 
+                campaign optimization. With expertise across all major digital platforms, 
+                we deliver measurable results that drive growth and maximize ROI for your business.
+            </p>
+            
+            <ul class="features-list">
+                <li class="feature-item">
+                    <div class="feature-bullet"></div>
+                    <div class="feature-text">Strategic Digital Marketing Planning & Execution</div>
+                </li>
+                <li class="feature-item">
+                    <div class="feature-bullet"></div>
+                    <div class="feature-text">Creative Content & Visual Design Specialists</div>
+                </li>
+                <li class="feature-item">
+                    <div class="feature-bullet"></div>
+                    <div class="feature-text">SEO/SEM & Social Media Marketing Experts</div>
+                </li>
+                <li class="feature-item">
+                    <div class="feature-bullet"></div>
+                    <div class="feature-text">Data Analytics & Performance Optimization Team</div>
+                </li>
+                <li class="feature-item">
+                    <div class="feature-bullet"></div>
+                    <div class="feature-text">Multi-Platform Campaign Management Professionals</div>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- =============== PHYSICS DASHBOARD SECTION (INDEX5) =============== -->
+    <section class="stats-container">
+        <div class="physics-canvas" id="physicsCanvas"></div>
+
+        <div class="stats-section">
+            <div class="stat-item">
+                <div class="stat-label">
+                    +33,124 Leads Generated
+                    <svg class="arrow-icon" viewBox="0 0 24 24" fill="none">
+                        <path d="M7 17L17 7M17 7H7M17 7V17" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <div class="stat-number">
+                    <span style="color: #FF7700;">+</span>78%
+                </div>
+            </div>
+
+            <div class="stat-item">
+                <div class="stat-label">
+                    +14,267 Online Visibility
+                    <svg class="arrow-icon" viewBox="0 0 24 24" fill="none">
+                        <path d="M7 17L17 7M17 7H7M17 7V17" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <div class="stat-number">
+                    <span style="color: #FF7700;">+</span>96%
+                </div>
+            </div>
+        </div>
+
+        <div class="company-section">
+            <div class="company-item">
+                <div class="company-name">Brand Growth Success</div>
+            </div>
+
+            <div class="company-item">
+                <div class="company-name">TechnoSoft Solutions</div>
+                <div class="company-service">Traffic Generation</div>
+            </div>
+
+            <div class="company-item">
+                <div class="company-name">Digital Marketing Pro</div>
+                <div class="company-service">Search Engine Ranking</div>
+            </div>
+        </div>
+    </section>
+
+    
+    <!-- =============== WHY CHOOSE US SECTION (INDEX7) =============== -->
+    <section class="choose-us-container">
+        <div class="choose-header">
+            <h1 class="main-title">
+                Why <span class="title-highlight">Choose Us</span>
+            </h1>
+            <p class="choose-subtitle">
+                Leading Digital Marketing Agency In Bengaluru - Where Innovation Meets Results
+            </p>
+        </div>
+
+        <div class="choose-features-grid">
+            <div class="choose-feature-card">
+                <span class="choose-feature-icon">🚀</span>
+                <h3 class="choose-feature-title">We Think Out of the Box</h3>
+                <p class="choose-feature-description">
+                    We Think Out of the Box encapsulates our innovative approach to digital marketing. We specialize in creative solutions that break the mold, delivering unique strategies tailored to each client's needs. By leveraging the latest technologies and trend insights, we drive engagement, growth, and brand visibility.
+                </p>
+            </div>
+
+            <div class="choose-feature-card">
+                <span class="choose-feature-icon">🎯</span>
+                <h3 class="choose-feature-title">Comprehensive Solutions</h3>
+                <p class="choose-feature-description">
+                    Welcome To BigBrandings, where we specialize in comprehensive digital marketing solutions. From website and graphics design to social media management, SEO, and targeted ads on platforms like Facebook ads, Instagram ads, we cover all aspects of digital marketing with expertise in influencer marketing, video creation, and project management.
+                </p>
+            </div>
+
+            <div class="choose-feature-card">
+                <span class="choose-feature-icon">👥</span>
+                <h3 class="choose-feature-title">Experienced Team</h3>
+                <p class="choose-feature-description">
+                    Our team comprises experienced professionals with expertise in various aspects of digital marketing. Additionally, We stay updated with the latest industry trends and best practices to deliver cutting-edge solutions that drive real results for your business.
+                </p>
+            </div>
+
+            <div class="choose-feature-card">
+                <span class="choose-feature-icon">🎨</span>
+                <h3 class="choose-feature-title">Customized Solutions</h3>
+                <p class="choose-feature-description">
+                    We tailor our services to meet your unique business needs and goals. Furthermore, we take the time to understand your brand identity and target audience to create personalized strategies that deliver measurable results and drive growth.
+                </p>
+            </div>
+
+            <div class="choose-feature-card">
+                <span class="choose-feature-icon">📈</span>
+                <h3 class="choose-feature-title">Proven Results & Client-Centric</h3>
+                <p class="choose-feature-description">
+                    We have a track record of delivering measurable results and driving growth for our clients. We prioritize client satisfaction and aim to build long-term partnerships based on trust and mutual success. We provide exceptional customer service and detailed analytics throughout our collaboration.
+                </p>
+            </div>
+        </div>
+    </section>
+    <!-- =============== SERVICES SHOWCASE SECTION (INDEX6) =============== -->
+    <section class="social-media-section">
+        <div class="social-content-area">
+            <h2 class="social-section-title">
+                <span class="social-title-highlight">Social Media</span><br>
+                Marketing Power
+            </h2>
+            <p class="social-section-description">
+                We leverage cutting-edge social media strategies and innovative content creation for maximum brand engagement. Our comprehensive approach combines viral marketing techniques, real-time community management, and advanced analytics to drive authentic connections across all major platforms.
+            </p>
+            
+            <ul class="social-features-list">
+                <li class="social-feature-item">
+                    <div class="social-feature-bullet"></div>
+                    <div class="social-feature-text">Multi-Platform Content Strategy & Brand Storytelling</div>
+                </li>
+                <li class="social-feature-item">
+                    <div class="social-feature-bullet"></div>
+                    <div class="social-feature-text">Viral Campaign Development & Influencer Partnerships</div>
+                </li>
+                <li class="social-feature-item">
+                    <div class="social-feature-bullet"></div>
+                    <div class="social-feature-text">Real-Time Community Management & Customer Engagement</div>
+                </li>
+                <li class="social-feature-item">
+                    <div class="social-feature-bullet"></div>
+                    <div class="social-feature-text">Advanced Social Analytics & Performance Optimization</div>
+                </li>
+                <li class="social-feature-item">
+                    <div class="social-feature-bullet"></div>
+                    <div class="social-feature-text">Targeted Social Advertising Across All Major Networks</div>
+                </li>
+            </ul>
+        </div>
+
+        <div class="orbit-system">
+            <div class="orbit-container">
+                <div class="orbit-path inner"></div>
+                <div class="orbit-path outer"></div>
+
+                <div class="orbit inner-orbit">
+                    <div class="planet-icon"><img src="https://bigbranding.co.in/wp-content/uploads/2025/09/X_idJxGuURW1_1.png" alt="X" style="width:100%; height:100%; object-fit:cover;"></div>
+                    <div class="planet-icon"><img src="https://bigbranding.co.in/wp-content/uploads/2025/09/Symbol.png" alt="Symbol" style="width:100%; height:100%; object-fit:cover;"></div>
+                    <div class="planet-icon"><img src="https://bigbranding.co.in/wp-content/uploads/2025/09/Pinterest_Symbol_1.png" alt="Pinterest" style="width:100%; height:100%; object-fit:cover;"></div>
+                    <div class="planet-icon"><img src="https://bigbranding.co.in/wp-content/uploads/2025/09/LinkedIn_Symbol_1.png" alt="LinkedIn" style="width:100%; height:100%; object-fit:cover;"></div>
+                </div>
+
+                <div class="orbit outer-orbit">
+                    <div class="planet-icon"><img src="https://bigbranding.co.in/wp-content/uploads/2025/09/Instagram_Symbol_1.png" alt="Instagram" style="width:100%; height:100%; object-fit:cover;"></div>
+                    <div class="planet-icon"><img src="https://bigbranding.co.in/wp-content/uploads/2025/09/id-IUGa0BA_logos.png" alt="Logo" style="width:100%; height:100%; object-fit:cover;"></div>
+                    <div class="planet-icon">🎵</div>
+                    <div class="planet-icon">👻</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =============== WEBSITE DESIGN STICKY SECTION =============== -->
+    <section class="website-design-section">
+        <div class="website-container">
+            <div class="website-image-column">
+                <img src="https://bigbranding.co.in/wp-content/uploads/2025/09/complete_web-scaled.webp" alt="Complete Website Design" class="website-image" />
+            </div>
+
+            <div class="website-content-column">
+                <div class="website-content-sticky">
+                    <div class="website-content">
+                        <h2 class="website-title">
+                            <span class="website-title-highlight">Complete Website</span><br>
+                            Design Solutions
+                        </h2>
+                        <p class="website-description">
+                            Transform your digital presence with our comprehensive website design and development services. We create stunning, responsive, and high-performing websites that drive conversions and deliver exceptional user experiences across all devices.
+                        </p>
+                        
+                        <ul class="website-features-list">
+                            <li class="website-feature-item">
+                                <div class="website-feature-bullet"></div>
+                                <div class="website-feature-text">Custom Responsive Web Design & Development</div>
+                            </li>
+                            <li class="website-feature-item">
+                                <div class="website-feature-bullet"></div>
+                                <div class="website-feature-text">E-commerce Solutions & Online Store Setup</div>
+                            </li>
+                            <li class="website-feature-item">
+                                <div class="website-feature-bullet"></div>
+                                <div class="website-feature-text">SEO-Optimized Structure & Performance Enhancement</div>
+                            </li>
+                            <li class="website-feature-item">
+                                <div class="website-feature-bullet"></div>
+                                <div class="website-feature-text">Content Management System Integration</div>
+                            </li>
+                            <li class="website-feature-item">
+                                <div class="website-feature-bullet"></div>
+                                <div class="website-feature-text">Mobile-First Design & Cross-Browser Compatibility</div>
+                            </li>
+                        </ul>
+
+                        <button class="website-cta-button">Get Your Website</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <script>
+        // =============== HERO SECTION SCRIPTS ===============
+        const typewriterText = [
+            "Creative Agency",
+            "Design Studio", 
+            "Growth Partner",
+            "Brand Architects",
+            "Digital Experts"
+        ];
+        
+        let textIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        const typewriterElement = document.getElementById('typewriter');
+        
+        function typeWriter() {
+            const currentText = typewriterText[textIndex];
+            
+            if (isDeleting) {
+                typewriterElement.textContent = currentText.substring(0, charIndex - 1);
+                charIndex--;
+                
+                if (charIndex === 0) {
+                    isDeleting = false;
+                    textIndex = (textIndex + 1) % typewriterText.length;
+                    setTimeout(typeWriter, 500);
+                    return;
+                }
+            } else {
+                typewriterElement.textContent = currentText.substring(0, charIndex + 1);
+                charIndex++;
+                
+                if (charIndex === currentText.length) {
+                    isDeleting = true;
+                    setTimeout(typeWriter, 2000);
+                    return;
+                }
+            }
+            
+            setTimeout(typeWriter, isDeleting ? 80 : 150);
+        }
+        
+        setTimeout(() => {
+            typeWriter();
+        }, 1500);
+
+        const ctaButton = document.querySelector('.cta-button');
+        
+        ctaButton.addEventListener('click', function() {
+            this.style.transform = 'scale(0.95)';
+            setTimeout(() => {
+                this.style.transform = 'translateY(-3px)';
+            }, 150);
+        });
+
+        document.addEventListener('mousemove', (e) => {
+            const floatingElements = document.querySelectorAll('.floating-element');
+            const x = e.clientX / window.innerWidth;
+            const y = e.clientY / window.innerHeight;
+            
+            floatingElements.forEach((element, index) => {
+                const speed = (index + 1) * 0.5;
+                const xPos = (x - 0.5) * speed * 20;
+                const yPos = (y - 0.5) * speed * 20;
+                
+                element.style.transform = `translate(${xPos}px, ${yPos}px)`;
+            });
+        });
+
+        // =============== PROCESS SECTION SCRIPTS ===============
+        const processObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate');
+                }
+            });
+        }, {
+            threshold: 0.2
+        });
+
+        document.querySelectorAll('.process-step').forEach(step => {
+            processObserver.observe(step);
+        });
+
+        // =============== PHYSICS SECTION SCRIPTS - ORIGINAL ANIMATION =============== 
+        class PhysicsBlob {
+            constructor(x, y, type, text) {
+                this.x = x;
+                this.y = y;
+                this.vx = (Math.random() - 0.5) * 2;
+                this.vy = 0;
+                this.type = type;
+                this.text = text;
+                this.isDragging = false;
+                this.dragOffset = { x: 0, y: 0 };
+                this.element = null;
+                this.gravity = 0.3;
+                this.bounce = 0.7;
+                this.friction = 0.98;
+                
+                this.createDOMElement();
+                this.bindEvents();
+            }
+
+            createDOMElement() {
+                this.element = document.createElement('div');
+                this.element.className = `physics-blob blob-type-${this.type}`;
+                this.element.textContent = this.text;
+                this.element.style.left = this.x + 'px';
+                this.element.style.top = this.y + 'px';
+                document.getElementById('physicsCanvas').appendChild(this.element);
+            }
+
+            bindEvents() {
+                this.element.addEventListener('mousedown', this.handleMouseDown.bind(this));
+                this.element.addEventListener('touchstart', this.handleTouchStart.bind(this), { passive: false });
+            }
+
+            handleMouseDown(e) {
+                e.preventDefault();
+                this.isDragging = true;
+                this.element.classList.add('dragging');
+                
+                const rect = this.element.getBoundingClientRect();
+                this.dragOffset = {
+                    x: e.clientX - rect.left,
+                    y: e.clientY - rect.top
+                };
+
+                document.addEventListener('mousemove', this.handleMouseMove.bind(this));
+                document.addEventListener('mouseup', this.handleMouseUp.bind(this));
+            }
+
+            handleTouchStart(e) {
+                e.preventDefault();
+                const touch = e.touches[0];
+                this.isDragging = true;
+                this.element.classList.add('dragging');
+                
+                const rect = this.element.getBoundingClientRect();
+                this.dragOffset = {
+                    x: touch.clientX - rect.left,
+                    y: touch.clientY - rect.top
+                };
+
+                document.addEventListener('touchmove', this.handleTouchMove.bind(this), { passive: false });
+                document.addEventListener('touchend', this.handleTouchEnd.bind(this));
+            }
+
+            handleMouseMove(e) {
+                if (!this.isDragging) return;
+                e.preventDefault();
+                
+                this.x = e.clientX - this.dragOffset.x;
+                this.y = e.clientY - this.dragOffset.y;
+                this.vx = 0;
+                this.vy = 0;
+                
+                this.updatePosition();
+            }
+
+            handleTouchMove(e) {
+                if (!this.isDragging) return;
+                e.preventDefault();
+                
+                const touch = e.touches[0];
+                this.x = touch.clientX - this.dragOffset.x;
+                this.y = touch.clientY - this.dragOffset.y;
+                this.vx = 0;
+                this.vy = 0;
+                
+                this.updatePosition();
+            }
+
+            handleMouseUp() {
+                this.isDragging = false;
+                this.element.classList.remove('dragging');
+                document.removeEventListener('mousemove', this.handleMouseMove);
+                document.removeEventListener('mouseup', this.handleMouseUp);
+            }
+
+            handleTouchEnd() {
+                this.isDragging = false;
+                this.element.classList.remove('dragging');
+                document.removeEventListener('touchmove', this.handleTouchMove);
+                document.removeEventListener('touchend', this.handleTouchEnd);
+            }
+
+            update() {
+                if (this.isDragging) return;
+
+                this.vy += this.gravity;
+                this.x += this.vx;
+                this.y += this.vy;
+                this.vx *= this.friction;
+
+                const canvasHeight = document.getElementById('physicsCanvas').offsetHeight;
+                const canvasRect = document.getElementById('physicsCanvas').getBoundingClientRect();
+                const width = 120;
+                const height = 60;
+                
+                if (this.y > canvasHeight - height) {
+                    this.y = canvasHeight - height;
+                    this.vy *= -this.bounce;
+                    if (Math.abs(this.vy) < 0.5) {
+                        this.vy = 0;
+                    }
+                }
+
+                if (this.x < 0) {
+                    this.x = 0;
+                    this.vx *= -this.bounce;
+                } else if (this.x > canvasRect.width - width) {
+                    this.x = canvasRect.width - width;
+                    this.vx *= -this.bounce;
+                }
+
+                if (this.y < 0) {
+                    this.y = 0;
+                    this.vy *= -this.bounce;
+                }
+
+                this.updatePosition();
+            }
+
+            updatePosition() {
+                this.element.style.left = this.x + 'px';
+                this.element.style.top = this.y + 'px';
+            }
+        }
+
+        class PhysicsSystem {
+            constructor() {
+                this.blobs = [];
+                this.isRunning = false;
+                this.init();
+            }
+
+            init() {
+                const hashtags = [
+                    '#Leads', '#Development', '#Sales', '#Marketing', 
+                    '#SEO', '#Designing', '#Searches', '#Creative',
+                    '#Conversion', '#Awesome!', '#Strategy'
+                ];
+
+                setTimeout(() => {
+                    hashtags.forEach((hashtag, index) => {
+                        setTimeout(() => {
+                            const canvasRect = document.getElementById('physicsCanvas').getBoundingClientRect();
+                            const x = Math.random() * (canvasRect.width - 130);
+                            const y = -100 - (index * 50);
+                            const type = (index % 6) + 1;
+                            const blob = new PhysicsBlob(x, y, type, hashtag);
+                            this.blobs.push(blob);
+                        }, index * 200);
+                    });
+                }, 1000);
+
+                this.startAnimation();
+            }
+
+            startAnimation() {
+                if (this.isRunning) return;
+                this.isRunning = true;
+                this.animate();
+            }
+
+            animate() {
+                this.blobs.forEach(blob => blob.update());
+                
+                if (this.isRunning) {
+                    requestAnimationFrame(() => this.animate());
+                }
+            }
+
+            addBlob(x, y) {
+                const hashtags = ['#New', '#Cool', '#Awesome', '#Great', '#Nice'];
+                const hashtag = hashtags[Math.floor(Math.random() * hashtags.length)];
+                const type = Math.floor(Math.random() * 6) + 1;
+                const blob = new PhysicsBlob(x, y, type, hashtag);
+                this.blobs.push(blob);
+            }
+        }
+
+        const physics = new PhysicsSystem();
+
+        document.addEventListener('dblclick', (e) => {
+            const canvasRect = document.getElementById('physicsCanvas').getBoundingClientRect();
+            const x = e.clientX - canvasRect.left - 60;
+            const y = e.clientY - canvasRect.top - 30;
+            physics.addBlob(x, y);
+        });
+
+        window.addEventListener('resize', () => {
+            const canvasRect = document.getElementById('physicsCanvas').getBoundingClientRect();
+            physics.blobs.forEach(blob => {
+                if (blob.x > canvasRect.width - 120) {
+                    blob.x = canvasRect.width - 120;
+                }
+                if (blob.y > canvasRect.height - 60) {
+                    blob.y = canvasRect.height - 60;
+                    blob.vy = 0;
+                }
+            });
+        });
+
+        // =============== GENERAL INTERSECTION OBSERVER ===============
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animationPlayState = 'running';
+                }
+            });
+        }, {
+            threshold: 0.2
+        });
+
+        document.querySelectorAll('.content-area, .orbit-system, .social-content-area, .website-content, .video-content-col').forEach(element => {
+            observer.observe(element);
+        });
+    </script>
+    
+    <!-- =============== VIDEO CREATION SECTION =============== -->
+    <section class="video-creation-section">
+        <div class="video-col">
+            <iframe class="video-element" src="https://www.youtube.com/embed/kHQcDvU_kjE?autoplay=1&mute=1&loop=1&playlist=kHQcDvU_kjE&controls=0&modestbranding=1&rel=0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+        </div>
+        <div class="video-content-col">
+            <h2 class="video-content-title">Impactful Video Creation</h2>
+            <p class="video-content-description">
+                Elevate your brand storytelling through cinematic visuals, engaging scripts, and polished edits that convert viewers into loyal customers across all social platforms and digital channels.
+            </p>
+            <ul class="video-features-list">
+                <li class="video-feature-item">
+                    <div class="video-feature-bullet"></div>
+                    <div class="video-feature-text">Full-stack production: concept → shoot → edit → publish</div>
+                </li>
+                <li class="video-feature-item">
+                    <div class="video-feature-bullet"></div>
+                    <div class="video-feature-text">Optimized for Reels, Shorts, YouTube & Paid Ads</div>
+                </li>
+                <li class="video-feature-item">
+                    <div class="video-feature-bullet"></div>
+                    <div class="video-feature-text">Motion graphics and on-brand title animations</div>
+                </li>
+                <li class="video-feature-item">
+                    <div class="video-feature-bullet"></div>
+                    <div class="video-feature-text">Seamless integration into omnichannel campaigns</div>
+                </li>
+            </ul>
+            <p class="video-content-description">
+                Harness video's unmatched power to build trust, educate audiences, and skyrocket your brand's ROI across every digital touchpoint.
+            </p>
+        </div>
+    </section>
+</body>
+</html>
